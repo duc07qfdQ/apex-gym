@@ -1,0 +1,43 @@
+<!-- ... existing ... -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#FDFBF7">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="APEX GYM">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link id="apple-touch-icon-link" rel="apple-touch-icon" href="">
+    <link id="manifest-link" rel="manifest" href="">
+    <title>APEX GYM — Training, Quests, Ernährung, Audio & Pausen-Arcade</title>
+<!-- ... existing ... -->
+        window.addEventListener('DOMContentLoaded', () => {
+            setupMobileAppManifestAndIcon();
+            appState = loadState();
+<!-- ... existing ... -->
+        function setupMobileAppManifestAndIcon() {
+            try {
+                const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><rect width="180" height="180" rx="40" fill="#14171A"/><circle cx="90" cy="90" r="62" fill="#E85D3F" opacity="0.18"/><rect x="34" y="82" width="112" height="16" rx="8" fill="#F4A261"/><rect x="44" y="54" width="18" height="72" rx="7" fill="#FFFFFF"/><rect x="118" y="54" width="18" height="72" rx="7" fill="#FFFFFF"/><rect x="28" y="64" width="12" height="52" rx="5" fill="#E85D3F"/><rect x="140" y="64" width="12" height="52" rx="5" fill="#E85D3F"/></svg>`;
+                const iconUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgIcon)}`;
+                const touchIcon = document.getElementById('apple-touch-icon-link');
+                if (touchIcon) touchIcon.href = iconUrl;
+
+                const manifestObj = {
+                    name: 'APEX GYM',
+                    short_name: 'APEX GYM',
+                    start_url: './',
+                    display: 'standalone',
+                    background_color: '#FDFBF7',
+                    theme_color: '#14171A',
+                    icons: [
+                        { src: iconUrl, sizes: '180x180', type: 'image/svg+xml', purpose: 'any maskable' }
+                    ]
+                };
+                const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                const manifestLink = document.getElementById('manifest-link');
+                if (manifestLink) manifestLink.href = URL.createObjectURL(blob);
+            } catch (e) {}
+        }
+
+        window.addEventListener('keydown', e => {
+<!-- ... existing ... -->
